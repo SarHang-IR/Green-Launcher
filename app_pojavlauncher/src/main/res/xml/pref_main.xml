@@ -49,6 +49,7 @@
 
         <Preference
             android:key="experimental_screen_setting"
+            android:icon="@drawable/gl_ic_flask"
             android:title="@string/preference_experimental_title"
             android:summary="@string/preference_experimental_description"
             android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceExperimentalFragment"
@@ -58,6 +59,7 @@
     <SwitchPreference
         android:title="@string/preference_force_english_title"
         android:key="force_english"
+            android:icon="@drawable/gl_ic_lang"
         android:summary="@string/preference_force_english_description"
         />
 
@@ -70,6 +72,7 @@
         android:title="@string/preference_ask_for_microphone_title"
         android:summary="@string/preference_ask_for_microphone_description"
         android:key="microphone_permission_request"
+            android:icon="@drawable/gl_ic_mic"
         />
 
 
