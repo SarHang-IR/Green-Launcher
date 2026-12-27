@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gl_keyboard">Keyboard</string>
+    <string name="gl_copy">Copy</string>
+    <string name="gl_paste">Paste</string>
+    <string name="gl_custom_path">Custom path</string>
+    <string name="gl_ms_account">Microsoft Account</string>
+    <string name="gl_local_account">Local account</string>
+    <string name="gl_browse_modpacks">Browse Modpacks</string>
+    <string name="gl_import_pack">Import Zip or mrpack</string>
+    <string name="gl_button_name">Button Name</string>
+    <string name="gl_file_name_label">File name:</string>
+    <string name="gl_file_name">File name</string>
+    <string name="gl_no_auto_jre">Disable automatic JRE selection</string>
+</resources>
