@@ -45,6 +45,18 @@ public class LocaleUtils extends ContextWrapper {
             }
         }
 
+        else {
+            // Persian is the default UI language. Locale.setDefault is left alone on purpose,
+            // so number formatting in launch arguments and files is not affected.
+            Resources resources = context.getResources();
+            Configuration configuration = new Configuration(resources.getConfiguration());
+            configuration.setLocale(new Locale("fa", "IR"));
+            resources.updateConfiguration(configuration, resources.getDisplayMetrics());
+            if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1){
+                context = context.createConfigurationContext(configuration);
+            }
+        }
+
         return new LocaleUtils(context);
     }
 }
