@@ -1,3 +1,10 @@
+# Green Launcher
+Unofficial Minecraft: Java Edition launcher for Android.
+Based on Amethyst and PojavLauncher (LGPLv3). Modified by SarHang-IR.
+Not affiliated with Mojang or Microsoft. A purchased Minecraft account is required.
+
+Telegram: https://t.me/SarHang_exe
+
 <h1 align="center">Angel Aura Amethyst</h1>
 
 <img src="https://github.com/AngelAuraMC/Amethyst-Android/blob/v3_openjdk/app_pojavlauncher/src/main/assets/amethyst.png" align="left" width="130" height="130" alt="Amethyst logo">
