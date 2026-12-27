@@ -37,6 +37,7 @@ public abstract class BaseActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        LocaleUtils.setLocale(this);
         Tools.checkStorageInteractive(this);
     }
 
@@ -46,7 +47,11 @@ public abstract class BaseActivity extends AppCompatActivity {
         Tools.setFullscreen(this, setFullscreen());
         Tools.ignoreNotch(shouldIgnoreNotch(),this);
     }
-
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        LocaleUtils.setLocale(this);
+    }
     /** @return Whether or not the notch should be ignored */
     protected boolean shouldIgnoreNotch(){
         return PREF_IGNORE_NOTCH;
