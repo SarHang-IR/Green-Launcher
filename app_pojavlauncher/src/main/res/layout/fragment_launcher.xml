@@ -29,8 +29,8 @@
 				android:visibility="gone"
 				style="@style/LauncherMenuButton.Universal"
 				android:layout_width="0dp"
-				android:text="@string/mcl_tab_wiki"
-				android:drawableStart="@drawable/ic_menu_news"
+				android:text="کانال تلگرام"
+				android:drawableStart="@android:drawable/ic_menu_send"
 				app:layout_constraintTop_toTopOf="parent"
 				app:layout_constraintStart_toStartOf="parent"
 				app:layout_constraintEnd_toStartOf="@id/social_divider" />
@@ -48,8 +48,8 @@
 				android:visibility="gone"
 				style="@style/LauncherMenuButton.Universal"
 				android:layout_width="0dp"
-				android:text="@string/mcl_button_discord"
-				android:drawableStart="@drawable/ic_discord"
+				android:text="ارتباط با من"
+				android:drawableStart="@android:drawable/ic_menu_myplaces"
 				app:layout_constraintTop_toTopOf="parent"
 				app:layout_constraintStart_toEndOf="@id/social_divider"
 				app:layout_constraintEnd_toEndOf="parent"/>
