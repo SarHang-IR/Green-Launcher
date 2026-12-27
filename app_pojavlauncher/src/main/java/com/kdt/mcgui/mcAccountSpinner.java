@@ -375,6 +375,8 @@ public class mcAccountSpinner extends AppCompatSpinner implements AdapterView.On
             ExtendedTextView textview = convertView.findViewById(R.id.account_item);
             ImageView deleteButton = convertView.findViewById(R.id.delete_account_button);
             textview.setText(super.getItem(position));
+            textview.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+            textview.setGravity(android.view.Gravity.CENTER_VERTICAL | android.view.Gravity.LEFT);
 
             // Handle the "Add account section"
             if(position == 0) {
