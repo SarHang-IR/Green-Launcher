@@ -290,6 +290,20 @@ public class LauncherActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pojav_launcher);
+        getSupportFragmentManager().registerFragmentLifecycleCallbacks(new androidx.fragment.app.FragmentManager.FragmentLifecycleCallbacks() {
+            @Override
+            public void onFragmentResumed(androidx.fragment.app.FragmentManager fm, androidx.fragment.app.Fragment f) {
+                android.view.View root = ((android.view.ViewGroup) findViewById(android.R.id.content)).getChildAt(0);
+                android.view.View v = f.getView();
+                if (f instanceof net.kdt.pojavlaunch.fragments.MainMenuFragment) {
+                    root.setBackgroundResource(R.drawable.gl_bg_main);
+                } else if (v != null && v.getBackground() != null) {
+                    android.graphics.drawable.Drawable bg = v.getBackground();
+                    v.setBackground(null);
+                    root.setBackground(bg);
+                }
+            }
+        }, true);
         FragmentManager fragmentManager = getSupportFragmentManager();
         // If we don't have a back stack root yet...
         if(fragmentManager.getBackStackEntryCount() < 1) {
