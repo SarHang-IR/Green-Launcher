@@ -51,6 +51,4 @@ def preset(filename, hide, bigger, opacity):
         json.dump(d, f, ensure_ascii=False)
 
 # کلیدها: 32 پرش، 340 خم شدن، -3 کلیک چپ، -4 کلیک راست، -6 کلیک وسط، 70 دست دوم
-preset("gl_bedwars.json", hide={-6, 70}, bigger={32, 340, -4}, opacity=0.8)
-preset("gl_pvp.json", hide={-6}, bigger={32, -3}, opacity=0.7)
 preset("gl_build.json", hide=set(), bigger={-4, -6, 340}, opacity=0.6)
