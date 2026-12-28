@@ -110,11 +110,31 @@ public class ControlJoystick extends JoystickView implements ControlInterface {
     }
 
 
-    @Override
+        @Override
     public void setBackground() {
-        setBorderWidth((int) Tools.dpToPx(getProperties().strokeWidth * (getControlLayoutParent().getLayoutScale()/100f)));
-        setBorderColor(getProperties().strokeColor);
-        setBackgroundColor(getProperties().bgColor);
+        setBorderWidth(0);
+        setBorderColor(android.graphics.Color.TRANSPARENT);
+        setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        setBackgroundResource(net.kdt.pojavlaunch.R.drawable.gl_joy_base);
+    }
+
+    @Override
+    protected void onSizeChanged(int w, int h, int oldW, int oldH) {
+        super.onSizeChanged(w, h, oldW, oldH);
+        try {
+            java.lang.reflect.Field radius = JoystickView.class.getDeclaredField("mButtonRadius");
+            java.lang.reflect.Field image = JoystickView.class.getDeclaredField("mButtonBitmap");
+            radius.setAccessible(true);
+            image.setAccessible(true);
+            int size = radius.getInt(this) * 2;
+            if (size > 0) {
+                android.graphics.Bitmap knob = android.graphics.BitmapFactory.decodeResource(
+                        getResources(), net.kdt.pojavlaunch.R.drawable.gl_joy_knob);
+                image.set(this, android.graphics.Bitmap.createScaledBitmap(knob, size, size, true));
+            }
+        } catch (Exception e) {
+            android.util.Log.e("ControlJoystick", "Knob image failed", e);
+        }
     }
 
     @Override
