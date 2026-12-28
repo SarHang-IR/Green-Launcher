@@ -33,3 +33,24 @@ for drawer in data.get("mDrawerDataList", []):
 with open(PATH, "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False)
 print("green controls applied")
+
+# چیدمان‌های آماده، ساخته‌شده از روی چیدمان پیش‌فرض
+import copy, os
+
+def preset(filename, hide, bigger, opacity):
+    d = copy.deepcopy(data)
+    for b in d["mControlDataList"]:
+        key = b.get("keycodes", [0])[0]
+        if key in hide:
+            b["displayInGame"] = False
+        if key in bigger:
+            b["width"] *= 1.1
+            b["height"] *= 1.1
+        b["opacity"] = opacity
+    with open(os.path.join(os.path.dirname(PATH), filename), "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False)
+
+# کلیدها: 32 پرش، 340 خم شدن، -3 کلیک چپ، -4 کلیک راست، -6 کلیک وسط، 70 دست دوم
+preset("gl_bedwars.json", hide={-6, 70}, bigger={32, 340, -4}, opacity=0.8)
+preset("gl_pvp.json", hide={-6}, bigger={32, -3}, opacity=0.7)
+preset("gl_build.json", hide=set(), bigger={-4, -6, 340}, opacity=0.6)
