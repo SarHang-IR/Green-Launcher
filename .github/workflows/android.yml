@@ -81,6 +81,7 @@ jobs:
       - name: Build Release .apk
         run: |
           # Build the launcher
+          python3 green_controls.py
           gradle :app_pojavlauncher:assembleDebug
           mv app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk out/app-release.apk
 
