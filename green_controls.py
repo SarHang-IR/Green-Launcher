@@ -2,9 +2,6 @@ import json
 
 PATH = "app_pojavlauncher/src/main/assets/default.json"
 
-BG = -1726259680      # سبز تیره نیمه‌شفاف (#991B5E20)
-STROKE = -10027162    # سبز نئونی (#FF66FF66)
-
 NAMES = {
     "Jump": "پرش", "Off\nHand": "دست\nدوم", "Offhand": "دست دوم", "Menu": "منو",
     "Crouch": "خم شدن", "Right\nClick": "کلیک\nراست", "Left\nClick": "کلیک\nچپ",
@@ -33,9 +30,6 @@ for drawer in data.get("mDrawerDataList", []):
     paint(drawer["properties"])
     for b in drawer["buttonProperties"]:
         paint(b)
-for j in data.get("mJoystickDataList", []):
-        pass
-
 with open(PATH, "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False)
 print("green controls applied")
