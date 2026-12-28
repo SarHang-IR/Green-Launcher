@@ -58,6 +58,7 @@ public class MainMenuFragment extends Fragment {
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
+        view.findViewById(R.id.gl_tools_button).setOnClickListener(v -> showGreenTools());
 
         mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), "https://t.me/SarHang_exe"));
         mDiscordButton.setOnClickListener(v -> Tools.openURL(requireActivity(), "https://t.me/SarHangDev"));
@@ -102,7 +103,42 @@ public class MainMenuFragment extends Fragment {
             return true;
         });
     }
+        private void showGreenTools() {
+        String[] items = {"حالت کم‌مصرف (FPS بیشتر)", "کنترل بدوارز", "کنترل PvP", "کنترل ساخت‌وساز", "کنترل پیش‌فرض"};
+        String[] files = {"gl_bedwars.json", "gl_pvp.json", "gl_build.json", "default.json"};
+        new AlertDialog.Builder(requireContext()).setTitle("ابزار Green").setItems(items, (d, which) -> {
+            if (which == 0) enableLowPower();
+            else useControls(files[which - 1]);
+        }).show();
+    }
 
+    private void enableLowPower() {
+        android.app.ActivityManager.MemoryInfo info = new android.app.ActivityManager.MemoryInfo();
+        ((android.app.ActivityManager) requireContext().getSystemService(android.content.Context.ACTIVITY_SERVICE)).getMemoryInfo(info);
+        int ram = (int) Math.max(600, Math.min(2048, info.totalMem / 1048576 / 3));
+        LauncherPreferences.DEFAULT_PREF.edit().putInt("resolutionRatio", 70).putInt("allocation", ram).apply();
+        LauncherPreferences.loadPreferences(requireContext());
+        Toast.makeText(requireContext(), "رزولوشن ۷۰٪ و رم " + ram + " مگابایت", Toast.LENGTH_LONG).show();
+    }
+
+    private void useControls(String name) {
+        File target = new File(Tools.CTRLMAP_PATH, name);
+        try {
+            if (!target.exists()) {
+                try (java.io.InputStream in = requireContext().getAssets().open(name);
+                     java.io.OutputStream out = new java.io.FileOutputStream(target)) {
+                    byte[] buffer = new byte[8192];
+                    int n;
+                    while ((n = in.read(buffer)) > 0) out.write(buffer, 0, n);
+                }
+            }
+            LauncherPreferences.DEFAULT_PREF.edit().putString("defaultCtrl", target.getAbsolutePath()).apply();
+            LauncherPreferences.loadPreferences(requireContext());
+            Toast.makeText(requireContext(), "کنترل انتخاب شد", Toast.LENGTH_SHORT).show();
+        } catch (java.io.IOException e) {
+            Tools.showError(requireContext(), e);
+        }
+    }
     private File getCurrentProfileDirectory() {
         String currentProfile = LauncherPreferences.DEFAULT_PREF.getString(LauncherPreferences.PREF_KEY_CURRENT_PROFILE, null);
         if(!Tools.isValidString(currentProfile)) return new File(Tools.DIR_GAME_NEW);
