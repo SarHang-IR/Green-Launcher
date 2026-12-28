@@ -58,6 +58,11 @@ public class MainMenuFragment extends Fragment {
         ImageButton mEditProfileButton = view.findViewById(R.id.edit_profile_button);
         Button mPlayButton = view.findViewById(R.id.play_button);
         mVersionSpinner = view.findViewById(R.id.mc_version_spinner);
+                for (String name : new String[]{"gl_bedwars.json", "gl_pvp.json", "new_default.json"}) {
+            File old = new File(Tools.CTRLMAP_PATH, name);
+            String active = LauncherPreferences.DEFAULT_PREF.getString("defaultCtrl", "");
+            if (!old.getAbsolutePath().equals(active)) old.delete();
+                }
         view.findViewById(R.id.gl_tools_button).setOnClickListener(v -> showGreenTools());
 
         mNewsButton.setOnClickListener(v -> Tools.openURL(requireActivity(), "https://t.me/SarHang_exe"));
