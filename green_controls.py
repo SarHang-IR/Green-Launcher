@@ -18,9 +18,6 @@ NAMES = {
 }
 
 def paint(button):
-    button["bgColor"] = BG
-    button["strokeColor"] = STROKE
-    button["strokeWidth"] = 2
     name = button.get("name", "")
     if name.startswith("Welcome"):
         button["name"] = "به ویرایشگر خوش آمدید.\nبرای تغییر، روی دکمه بزنید.\nگزینه‌های بیشتر در چرخ‌دنده بالاست."
@@ -37,9 +34,7 @@ for drawer in data.get("mDrawerDataList", []):
     for b in drawer["buttonProperties"]:
         paint(b)
 for j in data.get("mJoystickDataList", []):
-    j["bgColor"] = BG
-    j["strokeColor"] = STROKE
-    j["strokeWidth"] = 2
+        pass
 
 with open(PATH, "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False)
